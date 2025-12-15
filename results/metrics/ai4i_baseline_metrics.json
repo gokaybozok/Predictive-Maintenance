@@ -1,0 +1,19 @@
+{
+  "model": "AI4I_Baseline_Ensemble",
+  "accuracy": 0.955,
+  "f1_score": 0.55,
+  "roc_auc": 0.9643542199488492,
+  "train_samples": 8000,
+  "test_samples": 2000,
+  "features": 6,
+  "confusion_matrix": [
+    [
+      1855,
+      77
+    ],
+    [
+      13,
+      55
+    ]
+  ]
+}

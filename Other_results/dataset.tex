@@ -1,0 +1,148 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{amsmath} % Added for better math support
+\usepackage{textcomp} % Added for text symbols
+
+% Page layout settings
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=blue,
+}
+
+\title{\textbf{Power System and Predictive Maintenance Datasets Report}}
+\author{}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section*{Introduction}
+This report documents a collection of datasets related to power systems, electrical faults, and predictive maintenance. Each entry includes the dataset's description, feature set, and source link.
+
+\hrulefill
+
+\section{Failure Analysis in Power Transformers Dataset}
+
+\subsection*{Description}
+This dataset includes Health Index and power transformer results. It consists of 16 features that are largely self-explanatory, focusing on dissolved gas analysis and physical properties of the transformers.
+
+\subsection*{Link}
+\url{https://www.kaggle.com/datasets/shashwatwork/failure-analysis-in-power-transformers-dataset}
+
+\subsection*{Features}
+\begin{itemize}[noitemsep]
+    \item Hydrogen, Oxygen, Nitrogen, Methane
+    \item CO, CO$_2$, Ethylene, Ethane, Acetylene
+    \item DBDS (Dibenzyl Disulfide)
+    \item Power factor
+    \item Interfacial V
+    \item Dielectric rigidity
+    \item Water content
+    \item Health index
+    \item Life expectation
+\end{itemize}
+
+\newpage
+
+\section{Power System Faults Dataset}
+
+\subsection*{Description}
+This dataset contains records of faults in a power system, capturing important information related to fault types, locations, operational conditions, and downtime metrics. It is designed to help analyze patterns, predict fault occurrences, and optimize maintenance strategies.
+
+\subsection*{Link}
+\url{https://www.kaggle.com/datasets/ziya07/power-system-faults-dataset}
+
+\subsection*{Features}
+\begin{description}
+    \item[Fault ID:] Unique identifier for each fault record.
+    \item[Fault Type:] Includes Line Breakage, Transformer Failure, and Overheating.
+    \item[Fault Location:] Geographical coordinates (Latitude, Longitude).
+    \item[Electrical Metrics:] Voltage (V), Current (A), Power Load (MW).
+    \item[Environmental Conditions:] Temperature ($^\circ$C), Wind Speed (km/h).
+    \item[Weather Condition:] Clear, Rainy, Snowy, Windstorm, Thunderstorm.
+    \item[Maintenance Status:] Scheduled, Completed, Pending.
+    \item[Component Health:] Normal, Faulty, Overheated.
+    \item[Time Metrics:] Duration of Fault (hrs), Downtime (hrs).
+\end{description}
+
+\hrulefill
+
+\section{Electrical Fault Detection and Classification}
+
+\subsection*{Description}
+A power system was modeled in MATLAB to simulate fault analysis. The system consists of 4 generators ($11 \times 10^3$ V), located at the ends of transmission lines. Transformers are present to simulate various faults at the midpoint of the transmission line.
+
+\subsection*{Link}
+\url{https://www.kaggle.com/datasets/esathyaprakash/electrical-fault-detection-and-classification}
+
+\subsection*{Features}
+\begin{itemize}
+    \item \textbf{Inputs:} [$I_a, I_b, I_c, V_a, V_b, V_c$] (Currents and Voltages for phases A, B, and C).
+    \item \textbf{Outputs:} [G C B A] (Fault classification indicators).
+\end{itemize}
+
+\newpage
+
+\section{Electricity Transformer Dataset (ETDataset)}
+
+\subsection*{Description}
+A dataset designed for predictive maintenance with a focus on overload detection.
+
+\subsection*{Link}
+\url{https://github.com/zhouhaoyi/ETDataset}
+
+\subsection*{Features}
+\begin{itemize}[noitemsep]
+    \item \textbf{date:} The recorded date.
+    \item \textbf{HUFL:} High Use Ful Load.
+    \item \textbf{HULL:} High Use Less Load.
+    \item \textbf{MUFL:} Middle Use Ful Load.
+    \item \textbf{MULL:} Middle Use Less Load.
+    \item \textbf{LUFL:} Low Use Ful Load.
+    \item \textbf{LULL:} Low Use Less Load.
+    \item \textbf{OT:} Oil Temperature (Target variable).
+\end{itemize}
+
+\hrulefill
+
+\section{AI4I 2020 Predictive Maintenance Dataset}
+
+\subsection*{Description}
+A synthetic dataset that reflects real predictive maintenance scenarios encountered in the industry. It includes 10,000 data points with various failure modes.
+
+\subsection*{Link}
+\url{https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset}
+
+\subsection*{Features}
+\begin{enumerate}
+    \item \textbf{UID:} Unique identifier ranging from 1 to 10,000.
+    \item \textbf{Product ID:} Encodes product quality (L, M, H) and serial number.
+    \item \textbf{Air temperature [K]:} Normalized around 300 K ($\sigma \approx 2$ K).
+    \item \textbf{Process temperature [K]:} Modeled as Air temperature + 10 K ($\sigma \approx 1$ K).
+    \item \textbf{Rotational speed [rpm]:} Derived from a power of 2860 W plus noise.
+    \item \textbf{Torque [Nm]:} Normally distributed around 40 Nm ($\sigma = 10$ Nm).
+    \item \textbf{Tool wear [min]:} Cumulative tool wear time.
+    \item \textbf{Failure Indicators:}
+    \begin{itemize}
+        \item \textbf{TWF:} Tool wear failure.
+        \item \textbf{HDF:} Heat dissipation failure.
+        \item \textbf{PWF:} Power failure.
+        \item \textbf{OSF:} Overstrain failure.
+        \item \textbf{RNF:} Random failure.
+    \end{itemize}
+    \item \textbf{Failure type:} Encoded type of failure mode.
+    \item \textbf{Machine failure:} Binary label (1 = failure, 0 = no failure).
+\end{enumerate}
+
+\end{document}

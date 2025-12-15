@@ -1,0 +1,17 @@
+{
+  "health_regression": {
+    "r2": 0.9912755396453533,
+    "mae": 0.6211920732559033,
+    "rmse": 1.2661618089845164,
+    "within_10_pct": 100.0
+  },
+  "fault_classification": {
+    "accuracy": 0.9680851063829787,
+    "class_names": [
+      "Critical",
+      "High_Risk",
+      "Low_Risk",
+      "Medium_Risk"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+[theme]
+# Light theme configuration
+base = "light"
+primaryColor = "#0d6efd"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f8f9fa"
+textColor = "#1a1a2e"
+font = "sans serif"

@@ -1,0 +1,142 @@
+/* BEDAŞ Dashboard Custom Styles */
+
+/* Main container */
+.main {
+    background-color: #f8fafc;
+}
+
+/* Header styling */
+.main-header {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1E3A8A;
+    text-align: center;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Metric cards */
+.stMetric {
+    background-color: #ffffff;
+    padding: 1rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+}
+
+.stMetric:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+/* Sidebar */
+.css-1d391kg {
+    background-color: #1E3A8A;
+}
+
+.sidebar .sidebar-content {
+    background: linear-gradient(180deg, #1E3A8A 0%, #1e40af 100%);
+}
+
+/* Buttons */
+.stButton > button {
+    background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.stButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.4);
+}
+
+/* Tables */
+.stDataFrame {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Priority badges */
+.priority-critical {
+    background-color: #EF4444;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-weight: 600;
+}
+
+.priority-high {
+    background-color: #F59E0B;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-weight: 600;
+}
+
+.priority-medium {
+    background-color: #FCD34D;
+    color: #1f2937;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-weight: 600;
+}
+
+.priority-low {
+    background-color: #10B981;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-weight: 600;
+}
+
+/* Charts */
+.js-plotly-plot {
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Alerts */
+.stAlert {
+    border-radius: 8px;
+    border-left-width: 4px;
+}
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+}
+
+.stTabs [data-baseweb="tab"] {
+    border-radius: 8px 8px 0 0;
+    padding: 10px 20px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 1rem;
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+    margin-top: 2rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .main-header {
+        font-size: 1.75rem;
+    }
+    
+    .stMetric {
+        padding: 0.75rem;
+    }
+}

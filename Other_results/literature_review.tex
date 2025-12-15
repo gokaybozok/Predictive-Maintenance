@@ -1,0 +1,119 @@
+i\documentclass[12pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+
+% Page geometry
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdftitle={Literature Review: Power Systems Datasets},
+}
+
+\title{\textbf{Datasets for Power System Failure Analysis and Predictive Maintenance}}
+\author{Enver Erman}
+\date{December 12, 2025}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This document provides a comprehensive review of available datasets regarding power system reliability, transformer health monitoring, electrical fault detection, and predictive maintenance. The datasets reviewed cover a spectrum of applications ranging from Dissolved Gas Analysis (DGA) in transformers to real-time fault classification in transmission lines and unplanned outage statistics in urban grids.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+The reliability of electrical grids relies heavily on the continuous monitoring of critical components such as power transformers and transmission lines. Recent advancements in machine learning have necessitated high-quality datasets for training predictive models. This review categorizes available datasets into four primary domains: Transformer Health Monitoring, Fault Detection in Transmission Lines, Grid Reliability \& Outages, and General Predictive Maintenance.
+
+\section{Transformer Health Monitoring}
+Transformers are critical nodes in the power grid. Failures in these components are often preceded by chemical changes in the insulating oil or thermal anomalies.
+
+\subsection{Dissolved Gas Analysis (DGA) and Health Indices}
+Several datasets focus on the chemical composition of transformer oil, specifically the presence of gases like Hydrogen, Methane, and Acetylene, which serve as indicators for thermal and dielectric faults.
+
+\begin{itemize}
+    \item \textbf{Failure Analysis in Power Transformers Dataset:} This dataset provides a comprehensive set of 16 features including gas concentrations (Hydrogen, Oxygen, Nitrogen, etc.) and electrical properties like Dielectric Rigidity and Power Factor. It explicitly includes a ``Health Index'' and ``Life Expectation,'' making it suitable for regression and classification tasks regarding asset longevity\footnote{\url{https://www.kaggle.com/datasets/shashwatwork/failure-analysis-in-power-transformers-dataset}}.
+    
+    \item \textbf{Sample Power Transformers Health Condition Dataset:} Inspired by the failure analysis dataset, this resource aggregates chemical markers (e.g., DBDS - Dibenzy Disulfide) and interfacial voltage to predict the health index. It is particularly useful for experimenting with regression models for health state prediction\footnote{\url{https://www.kaggle.com/datasets/easonlai/sample-power-transformers-health-condition-dataset}}.
+\end{itemize}
+
+\subsection{Operational Monitoring (Temperature and Load)}
+Beyond chemical analysis, real-time operational metrics are vital for short-term failure prevention.
+
+\begin{itemize}
+    \item \textbf{Distributed Transformer Monitoring:} This dataset focuses on mechanical and dielectric failure modes. It includes critical real-time sensor data such as Oil Temperature Indicator (OTI), Winding Temperature Indicator (WTI), and magnetic oil gauge readings, alongside 3-phase voltage and current measurements ($V_{L1}, I_{L1}$, etc.)\footnote{\url{https://www.kaggle.com/datasets/sreshta140/ai-transformer-monitoring/data}}.
+    
+    \item \textbf{Electricity Transformer Dataset (ETDataset):} Geared towards predictive maintenance and overload detection, this dataset records load levels (High, Middle, Low Use) and oil temperature targets over time, enabling time-series forecasting of transformer stress\footnote{\url{https://github.com/zhouhaoyi/ETDataset}}.
+\end{itemize}
+
+\section{Fault Detection and Classification in Power Systems}
+Automated fault detection allows for rapid isolation of grid sections to prevent cascading failures. The literature includes datasets generated via MATLAB/Simulink simulations to model various fault types (Line-to-Ground, Line-to-Line, etc.).
+
+\subsection{Transmission Line Faults}
+\begin{itemize}
+    \item \textbf{Electrical Fault Detection and Classification:} This resource simulates a power system with 4 generators and transmission lines using MATLAB. It provides inputs of 3-phase currents and voltages ($I_a, I_b, I_c, V_a, V_b, V_c$) and outputs binary classifications for Ground (G), Phase C, Phase B, and Phase A faults\footnote{\url{https://www.kaggle.com/datasets/esathyaprakash/electrical-fault-detection-and-classification}}.
+    
+    \item \textbf{Power System Faults Dataset:} A broader dataset that captures metadata about faults, including Fault Type (Line Breakage, Transformer Failure), location coordinates, environmental conditions (Wind Speed, Weather), and downtime metrics. This dataset is essential for analyzing the correlation between environmental factors and grid stability\footnote{\url{https://www.kaggle.com/datasets/ziya07/power-system-faults-dataset}}.
+\end{itemize}
+
+\section{Grid Reliability, Outages, and Renewable Integration}
+Understanding the macroscopic behavior of the grid, including the integration of renewables and unplanned outages, is crucial for utility operators.
+
+\subsection{Unplanned Outage Statistics (Turkey)}
+Two datasets provide specific insights into grid reliability in Turkey, focusing on outage durations and causes.
+\begin{itemize}
+    \item \textbf{AVRUPA Plansız Elektrik Kesintileri 2025:} Covers the European side of Istanbul (BEDAŞ region), detailing the district, duration, reason for outage, and the number of affected subscribers.
+    \item \textbf{EPİAŞ Plansız Elektrik Kesintisi:} A dataset from the Energy Exchange Istanbul (EPİAŞ) providing city-wide outage data, including hourly load amounts ($kWh$) and specific neighborhoods affected.
+\end{itemize}
+
+\subsection{Renewable Energy Integration}
+\textbf{A Multi-scale Time-series Dataset for Machine Learning in Decarbonized Energy Grids:} This open-source repository facilitates the study of renewable integration. It includes normalized power data for wind and solar, alongside meteorological data like Direct Normal Irradiance (DNI) and Dew Point. This is critical for fault detection in grids with high renewable penetration\footnote{\url{https://github.com/tamu-engineering-research/Open-source-power-dataset}}.
+
+\section{General Predictive Maintenance}
+While specific to manufacturing, the following dataset provides a baseline for predictive maintenance methodologies that can be transferred to power systems.
+
+\textbf{AI4I 2020 Predictive Maintenance Dataset:} A synthetic dataset reflecting real industrial conditions. It includes features like Process Temperature, Rotational Speed, and Torque. It categorizes failures into modes such as Heat Dissipation Failure (HDF) and Power Failure (PWF), providing a robust ground for training multi-class classification models\footnote{\url{https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset}}.
+
+\section{Summary of Features}
+Table \ref{tab:features} summarizes the key features available across the primary datasets reviewed.
+
+\begin{longtable}{p{4cm} p{10cm}}
+\caption{Key Features of Selected Datasets} \label{tab:features} \\
+\toprule
+\textbf{Dataset Name} & \textbf{Key Features} \\
+\midrule
+\endfirsthead
+\midrule
+\textbf{Dataset Name} & \textbf{Key Features} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+
+Failure Analysis in Power Transformers & Hydrogen, Oxygen, Methane, CO, $CO_2$, Ethylene, Ethane, Acetylene, DBDS, Power factor, Interfacial V, Dielectric rigidity, Water content, Health index. \\
+\addlinespace
+Distributed Transformer Monitoring & OTI, WTI, ATI, Oil Level, Alarm/Trip status, 3-Phase Voltage ($V_{L1,2,3}$) and Current ($I_{L1,2,3}$). \\
+\addlinespace
+Power System Faults & Fault ID, Type (Line/Transformer/Overheat), Location (Lat/Long), Voltage, Current, MW Load, Weather, Maintenance Status. \\
+\addlinespace
+Electrical Fault Detection & Inputs: [$I_a, I_b, I_c, V_a, V_b, V_c$]; Outputs: Fault Indicators [G, C, B, A]. \\
+\addlinespace
+Decarbonized Energy Grids & Load power, Wind power, Solar power, DNI, GHI, Dew Point, Wind Speed, Humidity. \\
+\addlinespace
+AI4I 2020 Predictive Maintenance & Air/Process temperature, Rotational speed, Torque, Tool wear, Failure Type (TWF, HDF, PWF, OSF, RNF). \\
+\end{longtable}
+
+\end{document}
