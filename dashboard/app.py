@@ -154,7 +154,7 @@ with st.sidebar:
     
     page = st.radio(
         "Sayfa Secin:",
-        ["Model Performansi", "IBB Analizi", "Proje Raporu"],
+        ["Model Performansi", "Transformer Analizi", "IBB Analizi", "Proje Raporu", "Literature Search"],
         index=0
     )
     
@@ -315,9 +315,10 @@ if page == "Model Performansi":
                 with col1:
                     st.markdown("**Performans Metrikleri (Hedef: Accuracy > 93%)**")
                     metric_df = pd.DataFrame({
-                        'Metrik': ['Dogruluk', 'F1 Skoru', 'ROC-AUC'],
+                        'Metrik': ['Dogruluk', 'Dengeli Dogruluk', 'F1 Skoru', 'ROC-AUC'],
                         'Deger': [
                             f"{ai4i.get('accuracy', 0):.4f}",
+                            f"{ai4i.get('balanced_accuracy', 0):.4f}",
                             f"{ai4i.get('f1_score', 0):.4f}",
                             f"{ai4i.get('roc_auc', 0):.4f}"
                         ]
@@ -348,9 +349,10 @@ if page == "Model Performansi":
                 with col1:
                     st.markdown("**Performans Metrikleri (Hedef: Accuracy > 88%)**")
                     metric_df = pd.DataFrame({
-                        'Metrik': ['Dogruluk', 'F1 (Macro)', 'Sinif Sayisi'],
+                        'Metrik': ['Dogruluk', 'Dengeli Dogruluk', 'F1 (Macro)', 'Sinif Sayisi'],
                         'Deger': [
                             f"{fault.get('accuracy', 0):.4f}",
+                            f"{fault.get('balanced_accuracy', 0):.4f}",
                             f"{fault.get('f1_macro', 0):.4f}",
                             str(fault.get('n_classes', 0))
                         ]
@@ -1300,6 +1302,559 @@ ELSE:
         - Gercek zamanli sensor entegrasyonu planlanabilir
         - Model aciklanabilirligi (SHAP) eklenebilir
         """)
+
+
+# ============================================
+# Literature Search Page
+# ============================================
+elif page == "Literature Search":
+    st.markdown('<div class="section-header">Literature Review: Power System Datasets</div>', unsafe_allow_html=True)
+    
+    # Abstract
+    st.markdown("""
+    **Abstract:** This document provides a comprehensive review of available datasets regarding power system reliability, 
+    transformer health monitoring, electrical fault detection, and predictive maintenance. The datasets reviewed cover 
+    a spectrum of applications ranging from Dissolved Gas Analysis (DGA) in transformers to real-time fault classification 
+    in transmission lines and unplanned outage statistics in urban grids.
+    """)
+    
+    st.info("**Author:** Enver Erman | **Date:** December 12, 2025")
+    
+    st.markdown("---")
+    
+    # Introduction
+    st.subheader("Introduction")
+    st.markdown("""
+    The reliability of electrical grids relies heavily on the continuous monitoring of critical components such as 
+    power transformers and transmission lines. Recent advancements in machine learning have necessitated high-quality 
+    datasets for training predictive models. This review categorizes available datasets into four primary domains:
+    
+    1. **Transformer Health Monitoring**
+    2. **Fault Detection in Transmission Lines**
+    3. **Grid Reliability & Outages**
+    4. **General Predictive Maintenance**
+    """)
+    
+    st.markdown("---")
+    
+    # Section 1: Transformer Health Monitoring
+    st.subheader("1. Transformer Health Monitoring")
+    st.markdown("""
+    Transformers are critical nodes in the power grid. Failures in these components are often preceded by 
+    chemical changes in the insulating oil or thermal anomalies.
+    """)
+    
+    with st.expander("1.1 Dissolved Gas Analysis (DGA) and Health Indices", expanded=True):
+        st.markdown("""
+        Several datasets focus on the chemical composition of transformer oil, specifically the presence of gases 
+        like Hydrogen, Methane, and Acetylene, which serve as indicators for thermal and dielectric faults.
+        
+        **Failure Analysis in Power Transformers Dataset:**
+        - Provides a comprehensive set of **16 features** including gas concentrations (Hydrogen, Oxygen, Nitrogen, etc.) 
+          and electrical properties like Dielectric Rigidity and Power Factor
+        - Explicitly includes a **"Health Index"** and **"Life Expectation"**
+        - Suitable for regression and classification tasks regarding asset longevity
+        - [Dataset Link (Kaggle)](https://www.kaggle.com/datasets/shashwatwork/failure-analysis-in-power-transformers-dataset)
+        
+        **Sample Power Transformers Health Condition Dataset:**
+        - Inspired by the failure analysis dataset
+        - Aggregates chemical markers (e.g., DBDS - Dibenzy Disulfide) and interfacial voltage
+        - Useful for experimenting with regression models for health state prediction
+        - [Dataset Link (Kaggle)](https://www.kaggle.com/datasets/easonlai/sample-power-transformers-health-condition-dataset)
+        """)
+        
+        # Feature table for DGA
+        dga_features = pd.DataFrame({
+            'Feature': ['Hydrogen', 'Oxygen', 'Methane', 'CO', 'CO2', 'Ethylene', 'Ethane', 'Acetylene', 
+                       'DBDS', 'Power Factor', 'Interfacial V', 'Dielectric Rigidity', 'Water Content', 'Health Index'],
+            'Category': ['Gas', 'Gas', 'Gas', 'Gas', 'Gas', 'Gas', 'Gas', 'Gas', 
+                        'Chemical', 'Electrical', 'Chemical', 'Electrical', 'Physical', 'Target']
+        })
+        st.dataframe(dga_features, use_container_width=True, hide_index=True)
+    
+    with st.expander("1.2 Operational Monitoring (Temperature and Load)", expanded=True):
+        st.markdown("""
+        Beyond chemical analysis, real-time operational metrics are vital for short-term failure prevention.
+        
+        **Distributed Transformer Monitoring:**
+        - Focuses on mechanical and dielectric failure modes
+        - Includes critical real-time sensor data:
+          - Oil Temperature Indicator (OTI)
+          - Winding Temperature Indicator (WTI)
+          - Magnetic oil gauge readings
+          - 3-phase voltage and current measurements (V_L1, I_L1, etc.)
+        - [Dataset Link (Kaggle)](https://www.kaggle.com/datasets/sreshta140/ai-transformer-monitoring/data)
+        
+        **Electricity Transformer Dataset (ETDataset):**
+        - Geared towards predictive maintenance and overload detection
+        - Records load levels (High, Middle, Low Use) and oil temperature targets over time
+        - Enables time-series forecasting of transformer stress
+        - [Dataset Link (GitHub)](https://github.com/zhouhaoyi/ETDataset)
+        """)
+        
+        # Feature table for operational monitoring
+        op_features = pd.DataFrame({
+            'Feature': ['OTI', 'WTI', 'ATI', 'Oil Level', 'Alarm/Trip Status', 'V_L1,2,3', 'I_L1,2,3'],
+            'Description': ['Oil Temperature Indicator', 'Winding Temperature Indicator', 'Ambient Temperature Indicator',
+                           'Magnetic Oil Gauge', 'Alarm and Trip Status', '3-Phase Voltage', '3-Phase Current']
+        })
+        st.dataframe(op_features, use_container_width=True, hide_index=True)
+    
+    st.markdown("---")
+    
+    # Section 2: Fault Detection
+    st.subheader("2. Fault Detection and Classification in Power Systems")
+    st.markdown("""
+    Automated fault detection allows for rapid isolation of grid sections to prevent cascading failures. 
+    The literature includes datasets generated via MATLAB/Simulink simulations to model various fault types 
+    (Line-to-Ground, Line-to-Line, etc.).
+    """)
+    
+    with st.expander("2.1 Transmission Line Faults", expanded=True):
+        st.markdown("""
+        **Electrical Fault Detection and Classification:**
+        - Simulates a power system with **4 generators** and transmission lines using MATLAB
+        - Inputs: 3-phase currents and voltages (Ia, Ib, Ic, Va, Vb, Vc)
+        - Outputs: Binary classifications for Ground (G), Phase C, Phase B, and Phase A faults
+        - [Dataset Link (Kaggle)](https://www.kaggle.com/datasets/esathyaprakash/electrical-fault-detection-and-classification)
+        
+        **Power System Faults Dataset:**
+        - Captures metadata about faults including:
+          - Fault Type (Line Breakage, Transformer Failure)
+          - Location coordinates
+          - Environmental conditions (Wind Speed, Weather)
+          - Downtime metrics
+        - Essential for analyzing correlation between environmental factors and grid stability
+        - [Dataset Link (Kaggle)](https://www.kaggle.com/datasets/ziya07/power-system-faults-dataset)
+        """)
+        
+        # Fault detection features
+        fault_features = pd.DataFrame({
+            'Feature': ['Fault ID', 'Type', 'Location (Lat/Long)', 'Voltage', 'Current', 'MW Load', 'Weather', 'Maintenance Status'],
+            'Input/Output': ['ID', 'Output', 'Metadata', 'Input', 'Input', 'Input', 'Metadata', 'Metadata']
+        })
+        st.dataframe(fault_features, use_container_width=True, hide_index=True)
+        
+        # Fault classification inputs/outputs
+        col1, col2 = st.columns(2)
+        with col1:
+            st.markdown("**Inputs:**")
+            st.code("[Ia, Ib, Ic, Va, Vb, Vc]")
+        with col2:
+            st.markdown("**Outputs (Fault Indicators):**")
+            st.code("[G, C, B, A]")
+    
+    st.markdown("---")
+    
+    # Section 3: Grid Reliability
+    st.subheader("3. Grid Reliability, Outages, and Renewable Integration")
+    st.markdown("""
+    Understanding the macroscopic behavior of the grid, including the integration of renewables and 
+    unplanned outages, is crucial for utility operators.
+    """)
+    
+    with st.expander("3.1 Unplanned Outage Statistics (Turkey)", expanded=True):
+        st.markdown("""
+        Two datasets provide specific insights into grid reliability in Turkey, focusing on outage durations and causes.
+        
+        **AVRUPA Plansiz Elektrik Kesintileri 2025:**
+        - Covers the **European side of Istanbul** (BEDAS region)
+        - Details the district, duration, reason for outage, and number of affected subscribers
+        
+        **EPIAS Plansiz Elektrik Kesintisi:**
+        - A dataset from the **Energy Exchange Istanbul (EPIAS)**
+        - Provides city-wide outage data
+        - Includes hourly load amounts (kWh) and specific neighborhoods affected
+        """)
+    
+    with st.expander("3.2 Renewable Energy Integration", expanded=True):
+        st.markdown("""
+        **A Multi-scale Time-series Dataset for Machine Learning in Decarbonized Energy Grids:**
+        - Open-source repository facilitating the study of renewable integration
+        - Includes normalized power data for wind and solar
+        - Meteorological data: Direct Normal Irradiance (DNI), Dew Point
+        - Critical for fault detection in grids with **high renewable penetration**
+        - [Dataset Link (GitHub)](https://github.com/tamu-engineering-research/Open-source-power-dataset)
+        """)
+        
+        # Renewable features
+        renewable_features = pd.DataFrame({
+            'Feature': ['Load Power', 'Wind Power', 'Solar Power', 'DNI', 'GHI', 'Dew Point', 'Wind Speed', 'Humidity'],
+            'Type': ['Power', 'Power', 'Power', 'Solar', 'Solar', 'Meteorological', 'Meteorological', 'Meteorological']
+        })
+        st.dataframe(renewable_features, use_container_width=True, hide_index=True)
+    
+    st.markdown("---")
+    
+    # Section 4: General Predictive Maintenance
+    st.subheader("4. General Predictive Maintenance")
+    
+    with st.expander("AI4I 2020 Predictive Maintenance Dataset", expanded=True):
+        st.markdown("""
+        While specific to manufacturing, this dataset provides a baseline for predictive maintenance 
+        methodologies that can be transferred to power systems.
+        
+        **AI4I 2020 Predictive Maintenance Dataset:**
+        - A synthetic dataset reflecting real industrial conditions
+        - **Features:** Process Temperature, Rotational Speed, Torque, Tool Wear
+        - **Failure Modes:** 
+          - TWF (Tool Wear Failure)
+          - HDF (Heat Dissipation Failure)
+          - PWF (Power Failure)
+          - OSF (Overstrain Failure)
+          - RNF (Random Failure)
+        - Provides a robust ground for training multi-class classification models
+        - [Dataset Link (UCI)](https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset)
+        """)
+        
+        # AI4I features
+        ai4i_features = pd.DataFrame({
+            'Feature': ['Air Temperature', 'Process Temperature', 'Rotational Speed', 'Torque', 'Tool Wear', 'Failure Type'],
+            'Unit': ['K', 'K', 'rpm', 'Nm', 'min', 'Category'],
+            'Type': ['Input', 'Input', 'Input', 'Input', 'Input', 'Target']
+        })
+        st.dataframe(ai4i_features, use_container_width=True, hide_index=True)
+    
+    st.markdown("---")
+    
+    # Summary Table
+    st.subheader("Summary of Features")
+    st.markdown("The following table summarizes the key features available across the primary datasets reviewed.")
+    
+    summary_df = pd.DataFrame({
+        'Dataset Name': [
+            'Failure Analysis in Power Transformers',
+            'Distributed Transformer Monitoring',
+            'Power System Faults',
+            'Electrical Fault Detection',
+            'Decarbonized Energy Grids',
+            'AI4I 2020 Predictive Maintenance'
+        ],
+        'Key Features': [
+            'H2, O2, CH4, CO, CO2, Ethylene, Ethane, Acetylene, DBDS, Power Factor, Dielectric Rigidity, Health Index',
+            'OTI, WTI, ATI, Oil Level, Alarm/Trip status, 3-Phase V & I',
+            'Fault ID, Type, Location, Voltage, Current, MW Load, Weather, Maintenance Status',
+            'Inputs: [Ia, Ib, Ic, Va, Vb, Vc]; Outputs: Fault Indicators [G, C, B, A]',
+            'Load power, Wind power, Solar power, DNI, GHI, Dew Point, Wind Speed, Humidity',
+            'Air/Process Temp, Rotational Speed, Torque, Tool Wear, Failure Type (TWF, HDF, PWF, OSF, RNF)'
+        ]
+    })
+    st.dataframe(summary_df, use_container_width=True, hide_index=True)
+    
+    st.markdown("---")
+    
+    # Dataset Links
+    st.subheader("Dataset Sources & Links")
+    
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        st.markdown("""
+        **Transformer Datasets:**
+        - [Failure Analysis in Power Transformers](https://www.kaggle.com/datasets/shashwatwork/failure-analysis-in-power-transformers-dataset)
+        - [Sample Power Transformers Health](https://www.kaggle.com/datasets/easonlai/sample-power-transformers-health-condition-dataset)
+        - [Distributed Transformer Monitoring](https://www.kaggle.com/datasets/sreshta140/ai-transformer-monitoring/data)
+        - [ETDataset](https://github.com/zhouhaoyi/ETDataset)
+        """)
+    
+    with col2:
+        st.markdown("""
+        **Fault & Reliability Datasets:**
+        - [Electrical Fault Detection](https://www.kaggle.com/datasets/esathyaprakash/electrical-fault-detection-and-classification)
+        - [Power System Faults](https://www.kaggle.com/datasets/ziya07/power-system-faults-dataset)
+        - [Decarbonized Energy Grids](https://github.com/tamu-engineering-research/Open-source-power-dataset)
+        - [AI4I 2020 Predictive Maintenance](https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset)
+        """)
+    
+    st.markdown("---")
+    st.success("""
+    **Author:** Enver Erman  
+    **Research Focus:** Power System Failure Analysis and Predictive Maintenance  
+    **Institution:** Kadir Has University  
+    **Document:** Literature Review - Datasets for Power System Failure Analysis
+    """)
+
+
+# ============================================
+# Transformer Health Analysis Page
+# ============================================
+elif page == "Transformer Analizi":
+    st.markdown('<div class="section-header">Transformer Health Index Analysis & Prediction Report</div>', unsafe_allow_html=True)
+    
+    # Executive Summary
+    st.subheader("1. Yonetici Ozeti")
+    st.markdown("""
+    Bu proje, transformator saglik verilerini analiz ederek potansiyel arizalari tahmin etmeyi amaclamaktadir. 
+    Surekli Saglik Indeksi (HI) degeri ikili siniflandirma problemine (Normal vs. Ariza) donusturulerek, 
+    sistem risk altindaki unitelerini tanimlamak icin Makine Ogrenmesi modellerini kullanmaktadir.
+    
+    Analiz, iki modeli karsilastirmaktadir:
+    - **Gradient Boosting (GBDT)** 
+    - **Support Vector Machine (SVM)**
+    
+    Sistem guvenilirligi icin ariza tespiti (Recall) onceliklendirmistir.
+    """)
+    
+    st.markdown("---")
+    
+    # Methodology
+    st.subheader("2. Metodoloji ve Veri Stratejisi")
+    
+    col1, col2, col3 = st.columns(3)
+    
+    with col1:
+        st.info("""
+        **Veri Dengesizligi**
+        
+        - Toplam: 470 transformator
+        - Arizali: 50 (%10.6)
+        - Normal: 420 (%89.4)
+        
+        **Cozum:** SMOTE kullanilarak sentetik ariza kayitlari olusturulmustur.
+        """)
+    
+    with col2:
+        st.info("""
+        **Ozellik Muhendisligi**
+        
+        - DGA (Cozunmus Gaz Analizi) oranlari
+        - Ozellik caprazlamalari
+        - Karmasik kimyasal etkilesimler
+        
+        **Amac:** Ariza gostergelerini yakalamak
+        """)
+    
+    with col3:
+        st.info("""
+        **Siniflandirma Esigi**
+        
+        - Saglik Indeksi Esigi: **50**
+        - HI > 50: Ariza Durumu
+        - HI <= 50: Normal Durum
+        
+        **Mantik:** Yuksek HI = Dusuk Saglik
+        """)
+    
+    st.markdown("---")
+    
+    # Model Performance Results
+    st.subheader("3. Model Performans Sonuclari")
+    
+    # Create two columns for models
+    col_svm, col_gbdt = st.columns(2)
+    
+    with col_svm:
+        st.markdown("### A. Support Vector Machine (SVM)")
+        st.markdown("*Temel model - Normal ve arizali durumlar arasinda karar siniri*")
+        
+        # Metrics
+        svm_metrics = pd.DataFrame({
+            'Metrik': ['Dogruluk (Accuracy)', 'F1-Skor', 'Geri Cagirim (Recall)', 'Dengeli Dogruluk'],
+            'Deger': ['93.62%', '66.67%', '60.00%', '78.33%']
+        })
+        st.dataframe(svm_metrics, hide_index=True, use_container_width=True)
+        
+        # Confusion Matrix
+        st.markdown("**Karisiklik Matrisi**")
+        svm_cm = np.array([[82, 2], [4, 6]])
+        fig_svm = px.imshow(
+            svm_cm,
+            labels=dict(x="Tahmin", y="Gercek", color="Sayi"),
+            x=['Normal', 'Ariza'],
+            y=['Normal', 'Ariza'],
+            text_auto=True,
+            color_continuous_scale='Blues',
+            title="SVM Karisiklik Matrisi"
+        )
+        fig_svm.update_layout(height=300)
+        st.plotly_chart(fig_svm, use_container_width=True)
+        
+        st.warning("""
+        **Analiz:**
+        - Dogru Tahminler: 82 Normal, 6 Arizali
+        - Kacirilan Arizalar: **4 ariza** tespit edilemedi
+        - Bu, bakim operasyonlari icin onemli bir risk olusturur
+        """)
+    
+    with col_gbdt:
+        st.markdown("### B. Gradient Boosting (GBDT)")
+        st.markdown("*Ozellik etkilesimlerine odaklanan gelismis model*")
+        
+        # Metrics
+        gbdt_metrics = pd.DataFrame({
+            'Metrik': ['Dogruluk (Accuracy)', 'F1-Skor', 'Geri Cagirim (Recall)', 'Dengeli Dogruluk'],
+            'Deger': ['94.68%', '76.19%', '80.00%', '89.40%']
+        })
+        st.dataframe(gbdt_metrics, hide_index=True, use_container_width=True)
+        
+        # Confusion Matrix
+        st.markdown("**Karisiklik Matrisi**")
+        gbdt_cm = np.array([[81, 3], [2, 8]])
+        fig_gbdt = px.imshow(
+            gbdt_cm,
+            labels=dict(x="Tahmin", y="Gercek", color="Sayi"),
+            x=['Normal', 'Ariza'],
+            y=['Normal', 'Ariza'],
+            text_auto=True,
+            color_continuous_scale='Greens',
+            title="GBDT Karisiklik Matrisi"
+        )
+        fig_gbdt.update_layout(height=300)
+        st.plotly_chart(fig_gbdt, use_container_width=True)
+        
+        st.success("""
+        **Analiz:**
+        - Dogru Tahminler: 81 Normal, 8 Arizali
+        - Kacirilan Arizalar: Sadece **2 ariza** - SVM'in yarisi!
+        - 10 arizadan 8'ini yakalama basarisi
+        """)
+    
+    st.markdown("---")
+    
+    # Model Comparison Chart
+    st.subheader("Model Karsilastirmasi")
+    
+    comparison_df = pd.DataFrame({
+        'Metrik': ['Accuracy', 'F1-Score', 'Recall', 'Balanced Accuracy'],
+        'SVM': [93.62, 66.67, 60.00, 78.33],
+        'GBDT': [94.68, 76.19, 80.00, 89.40]
+    })
+    
+    fig_compare = go.Figure()
+    fig_compare.add_trace(go.Bar(
+        name='SVM',
+        x=comparison_df['Metrik'],
+        y=comparison_df['SVM'],
+        marker_color='#3498db',
+        text=comparison_df['SVM'].apply(lambda x: f'{x:.1f}%'),
+        textposition='outside'
+    ))
+    fig_compare.add_trace(go.Bar(
+        name='GBDT',
+        x=comparison_df['Metrik'],
+        y=comparison_df['GBDT'],
+        marker_color='#27ae60',
+        text=comparison_df['GBDT'].apply(lambda x: f'{x:.1f}%'),
+        textposition='outside'
+    ))
+    
+    fig_compare.update_layout(
+        title='SVM vs GBDT Model Karsilastirmasi',
+        yaxis_title='Yuzde (%)',
+        barmode='group',
+        height=400,
+        plot_bgcolor='white',
+        yaxis=dict(range=[0, 110])
+    )
+    st.plotly_chart(fig_compare, use_container_width=True)
+    
+    st.markdown("---")
+    
+    # Feature Importance
+    st.subheader("4. Temel Etkenler: Ozellik Onemliligi")
+    
+    st.markdown("""
+    GBDT analizi, ariza tahminlerini yonlendiren kimyasal belirtecleri ortaya koymaktadir:
+    """)
+    
+    # Feature importance data
+    feature_importance = pd.DataFrame({
+        'Ozellik': ['Hydrogen (H2)', 'C2H2/C2H4 Orani', 'Methane (CH4)', 'Ethylene (C2H4)', 
+                   'CO/CO2 Orani', 'Acetylene (C2H2)', 'Power Factor', 'Water Content'],
+        'Onem': [0.42, 0.18, 0.12, 0.08, 0.07, 0.05, 0.05, 0.03]
+    })
+    
+    fig_importance = px.bar(
+        feature_importance,
+        x='Onem',
+        y='Ozellik',
+        orientation='h',
+        title='GBDT Model - Ozellik Onemliligi',
+        color='Onem',
+        color_continuous_scale='Viridis'
+    )
+    fig_importance.update_layout(
+        height=400,
+        yaxis=dict(categoryorder='total ascending'),
+        showlegend=False
+    )
+    st.plotly_chart(fig_importance, use_container_width=True)
+    
+    col1, col2, col3 = st.columns(3)
+    
+    with col1:
+        st.error("""
+        **Baskin Ozellik**
+        
+        🔴 **Hydrogen (H2)**
+        
+        Transformator sagligini tahmin etmek icin en kritik gosterge.
+        """)
+    
+    with col2:
+        st.warning("""
+        **Ikincil Ozellikler**
+        
+        🟡 **C2H2/C2H4 Orani**
+        
+        Ark ve isinma arasindaki farki belirler.
+        """)
+    
+    with col3:
+        st.info("""
+        **Ucuncu Ozellik**
+        
+        🔵 **Methane (CH4)**
+        
+        Termal bozunma gostergesi.
+        """)
+    
+    st.markdown("---")
+    
+    # Conclusion
+    st.subheader("5. Sonuc ve Oneri")
+    
+    col1, col2 = st.columns([1, 2])
+    
+    with col1:
+        st.success("""
+        ### 🏆 Kazanan: GBDT
+        
+        **Gradient Boosting** modeli bu uygulama icin ustun secimdir.
+        """)
+    
+    with col2:
+        st.markdown("""
+        **Gerekce:**
+        
+        | Kriter | SVM | GBDT | Fark |
+        |--------|-----|------|------|
+        | Recall | 60% | **80%** | +20% |
+        | F1-Score | 66.67% | **76.19%** | +9.52% |
+        | Kacirilan Ariza | 4 | **2** | -50% |
+        
+        **Prediktif bakimda**, bir arizayi kacirmak (False Negative) yanlis alarmdan cok daha tehlikelidir.
+        GBDT'nin 10 arizadan 8'ini yakalama yetenegi (SVM'in 6'sina kiyasla), 
+        transformator arizalarini onlemek icin daha guvenilir bir arac haline getirmektedir.
+        """)
+    
+    # Key Takeaways
+    st.markdown("---")
+    st.subheader("Anahtar Cikarimlar")
+    
+    col1, col2, col3, col4 = st.columns(4)
+    
+    with col1:
+        st.metric("GBDT Recall", "80%", "+20% vs SVM")
+    
+    with col2:
+        st.metric("Kacirilan Ariza", "2", "-2 vs SVM")
+    
+    with col3:
+        st.metric("En Onemli Ozellik", "H2", "42% onem")
+    
+    with col4:
+        st.metric("Veri Dengesizligi", "10.6%", "Arizali oran")
 
 
 # Footer

@@ -16,6 +16,7 @@ from sklearn.metrics import (
     mean_squared_error,
     classification_report,
     accuracy_score,
+    balanced_accuracy_score,
     confusion_matrix
 )
 
@@ -199,9 +200,11 @@ def train_dga_models() -> dict:
     
     fault_pred = rf_fault.predict(X_test)
     fault_accuracy = accuracy_score(y_test_encoded, fault_pred)
+    fault_balanced_acc = balanced_accuracy_score(y_test_encoded, fault_pred)
     
     print(f"\n📊 Fault Classification Results:")
     print(f"   Accuracy: {fault_accuracy:.4f}")
+    print(f"   Balanced Accuracy: {fault_balanced_acc:.4f}")
     print("\n" + classification_report(
         y_test_encoded, 
         fault_pred, 
@@ -210,6 +213,7 @@ def train_dga_models() -> dict:
     
     results['fault_metrics'] = {
         'accuracy': float(fault_accuracy),
+        'balanced_accuracy': float(fault_balanced_acc),
         'class_names': list(le.classes_)
     }
     

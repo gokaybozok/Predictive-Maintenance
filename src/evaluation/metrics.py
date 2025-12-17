@@ -14,6 +14,7 @@ from typing import Dict, Optional
 import joblib
 from sklearn.metrics import (
     accuracy_score,
+    balanced_accuracy_score,
     precision_score,
     recall_score,
     f1_score,
@@ -132,6 +133,7 @@ def evaluate_binary_classifier(y_true, y_pred, y_proba=None) -> Dict:
     """
     results = {
         'accuracy': float(accuracy_score(y_true, y_pred)),
+        'balanced_accuracy': float(balanced_accuracy_score(y_true, y_pred)),
         'precision': float(precision_score(y_true, y_pred, zero_division=0)),
         'recall': float(recall_score(y_true, y_pred, zero_division=0)),
         'f1': float(f1_score(y_true, y_pred, zero_division=0))
@@ -190,6 +192,7 @@ def evaluate_multiclass(y_true, y_pred, class_names=None) -> Dict:
     """
     results = {
         'accuracy': float(accuracy_score(y_true, y_pred)),
+        'balanced_accuracy': float(balanced_accuracy_score(y_true, y_pred)),
         'f1_weighted': float(f1_score(y_true, y_pred, average='weighted', zero_division=0)),
         'f1_macro': float(f1_score(y_true, y_pred, average='macro', zero_division=0))
     }
@@ -263,6 +266,7 @@ def evaluate_all_models() -> Dict:
             results['ai4i_baseline'] = metrics
             
             print(f"   Accuracy: {metrics['accuracy']:.4f}")
+            print(f"   Balanced Accuracy: {metrics['balanced_accuracy']:.4f}")
             print(f"   F1 Score: {metrics['f1']:.4f}")
             print(f"   ROC-AUC: {metrics.get('roc_auc', 'N/A')}")
         else:
@@ -285,6 +289,7 @@ def evaluate_all_models() -> Dict:
             results['fault_classifier'] = metrics
             
             print(f"   Accuracy: {metrics['accuracy']:.4f}")
+            print(f"   Balanced Accuracy: {metrics['balanced_accuracy']:.4f}")
             print(f"   F1 (weighted): {metrics['f1_weighted']:.4f}")
         else:
             print("   ⚠️ Model not found")

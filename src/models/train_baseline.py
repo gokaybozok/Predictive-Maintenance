@@ -15,6 +15,7 @@ from sklearn.metrics import (
     roc_auc_score, 
     confusion_matrix,
     accuracy_score,
+    balanced_accuracy_score,
     f1_score
 )
 
@@ -110,6 +111,7 @@ def train_baseline_ai4i(use_smote: bool = True) -> dict:
     rf_pred = rf.predict(X_test)
     
     print(f"   RF Accuracy: {accuracy_score(y_test, rf_pred):.4f}")
+    print(f"   RF Balanced Accuracy: {balanced_accuracy_score(y_test, rf_pred):.4f}")
     print(f"   RF ROC-AUC: {roc_auc_score(y_test, rf_proba):.4f}")
     
     # ====================================
@@ -141,6 +143,7 @@ def train_baseline_ai4i(use_smote: bool = True) -> dict:
         xgb_pred = xgb.predict(X_test)
         
         print(f"   XGB Accuracy: {accuracy_score(y_test, xgb_pred):.4f}")
+        print(f"   XGB Balanced Accuracy: {balanced_accuracy_score(y_test, xgb_pred):.4f}")
         print(f"   XGB ROC-AUC: {roc_auc_score(y_test, xgb_proba):.4f}")
         
         # ====================================
@@ -163,11 +166,13 @@ def train_baseline_ai4i(use_smote: bool = True) -> dict:
     print("=" * 60)
     
     accuracy = accuracy_score(y_test, ensemble_pred)
+    balanced_acc = balanced_accuracy_score(y_test, ensemble_pred)
     f1 = f1_score(y_test, ensemble_pred)
     roc_auc = roc_auc_score(y_test, ensemble_proba)
     
     print(f"\n🎯 Ensemble Performance:")
     print(f"   Accuracy:  {accuracy:.4f}")
+    print(f"   Balanced Accuracy: {balanced_acc:.4f}")
     print(f"   F1-Score:  {f1:.4f}")
     print(f"   ROC-AUC:   {roc_auc:.4f}")
     
@@ -209,6 +214,7 @@ def train_baseline_ai4i(use_smote: bool = True) -> dict:
     metrics = {
         'model': 'AI4I_Baseline_Ensemble',
         'accuracy': float(accuracy),
+        'balanced_accuracy': float(balanced_acc),
         'f1_score': float(f1),
         'roc_auc': float(roc_auc),
         'train_samples': len(X_train),

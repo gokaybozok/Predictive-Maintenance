@@ -12,6 +12,7 @@ from sklearn.ensemble import RandomForestClassifier, VotingClassifier
 from sklearn.metrics import (
     classification_report,
     accuracy_score,
+    balanced_accuracy_score,
     confusion_matrix,
     f1_score
 )
@@ -106,8 +107,10 @@ def train_fault_classifier(use_smote: bool = True) -> dict:
     
     rf_pred = rf.predict(X_test)
     rf_accuracy = accuracy_score(y_test, rf_pred)
+    rf_balanced_acc = balanced_accuracy_score(y_test, rf_pred)
     
     print(f"   RF Accuracy: {rf_accuracy:.4f}")
+    print(f"   RF Balanced Accuracy: {rf_balanced_acc:.4f}")
     
     # ====================================
     # Train XGBoost
@@ -131,8 +134,10 @@ def train_fault_classifier(use_smote: bool = True) -> dict:
         
         xgb_pred = xgb.predict(X_test)
         xgb_accuracy = accuracy_score(y_test, xgb_pred)
+        xgb_balanced_acc = balanced_accuracy_score(y_test, xgb_pred)
         
         print(f"   XGB Accuracy: {xgb_accuracy:.4f}")
+        print(f"   XGB Balanced Accuracy: {xgb_balanced_acc:.4f}")
         
         # ====================================
         # Create Voting Ensemble
@@ -177,11 +182,13 @@ def train_fault_classifier(use_smote: bool = True) -> dict:
     print("=" * 60)
     
     accuracy = accuracy_score(y_test, ensemble_pred)
+    balanced_acc = balanced_accuracy_score(y_test, ensemble_pred)
     f1_weighted = f1_score(y_test, ensemble_pred, average='weighted')
     f1_macro = f1_score(y_test, ensemble_pred, average='macro')
     
     print(f"\n🎯 Ensemble Performance:")
     print(f"   Accuracy: {accuracy:.4f}")
+    print(f"   Balanced Accuracy: {balanced_acc:.4f}")
     print(f"   F1 (weighted): {f1_weighted:.4f}")
     print(f"   F1 (macro): {f1_macro:.4f}")
     
@@ -234,6 +241,7 @@ def train_fault_classifier(use_smote: bool = True) -> dict:
     metrics = {
         'model': 'PowerFault_Ensemble',
         'accuracy': float(accuracy),
+        'balanced_accuracy': float(balanced_acc),
         'f1_weighted': float(f1_weighted),
         'f1_macro': float(f1_macro),
         'n_classes': int(n_classes),
